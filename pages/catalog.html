@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Каталог чая: Пролив</title>
+    <meta name="description" content="12 чаёв с температурой воды, временем проливов и вкусами. Поиск, фильтр по типу и избранное.">
+    <meta name="theme-color" content="#1d2f8f">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <script src="../js/data.js" defer></script>
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/catalog.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="../index.html">Пролив</a>
+
+        <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="../index.html">Главная</a></li>
+            <li class="dropdown">
+              <button class="nav__link dropdown__toggle is-current" type="button" aria-expanded="false" aria-controls="catalog-menu">
+                Каталог
+              </button>
+              <ul class="dropdown__menu" id="catalog-menu">
+                <li><a href="catalog.html" aria-current="page">Весь чай</a></li>
+                <li><a href="catalog.html?type=white">Белый</a></li>
+                <li><a href="catalog.html?type=green">Зелёный</a></li>
+                <li><a href="catalog.html?type=oolong">Улун</a></li>
+                <li><a href="catalog.html?type=red">Красный</a></li>
+                <li><a href="catalog.html?type=puer">Пуэр</a></li>
+              </ul>
+            </li>
+            <li><a class="nav__link" href="timer.html">Таймер</a></li>
+            <li><a class="nav__link" href="booking.html">Дегустации</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <header class="page-header">
+          <h1>Каталог</h1>
+          <p>Цвет в чашке показывает, каким должен быть настой. Откройте чай, чтобы узнать температуру и время.</p>
+        </header>
+
+        <form class="filters" id="filters" role="search" aria-label="Фильтры каталога">
+          <fieldset>
+            <legend>Тип чая</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name="type" value="all" checked>
+                <span>Все</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="type" value="white">
+                <span>Белый</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="type" value="green">
+                <span>Зелёный</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="type" value="oolong">
+                <span>Улун</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="type" value="red">
+                <span>Красный</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="type" value="puer">
+                <span>Пуэр</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="filters__row">
+            <div class="field">
+              <label class="field__label" for="query">Поиск</label>
+              <input class="input" id="query" name="query" type="search" placeholder="Название, место или вкус" autocomplete="off">
+            </div>
+            <div class="field">
+              <label class="field__label" for="sort">Сортировка</label>
+              <select class="input" id="sort" name="sort">
+                <option value="name">По названию</option>
+                <option value="temp">Сначала прохладная вода</option>
+                <option value="steeps">Сначала больше проливов</option>
+              </select>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" name="favorites">
+              <span>Только избранное</span>
+            </label>
+          </div>
+        </form>
+
+        <section aria-labelledby="results-title">
+          <h2 class="visually-hidden" id="results-title">Результаты</h2>
+          <p class="catalog__count" id="tea-count" role="status"></p>
+          <ul class="catalog__grid" id="tea-grid"></ul>
+          <div class="catalog__empty" id="tea-empty" hidden>
+            <p>Такого чая в каталоге нет. Попробуйте другой вкус или сбросьте фильтры.</p>
+            <button class="button" id="filters-reset" type="button">Сбросить фильтры</button>
+          </div>
+        </section>
+      </div>
+
+      <template id="tea-card-template">
+        <li class="tea-card">
+          <span class="cup" aria-hidden="true"></span>
+          <h3><button class="tea-card__open" type="button" aria-haspopup="dialog"></button></h3>
+          <p class="tea-card__meta"></p>
+          <p class="notes"></p>
+          <button class="favorite" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20.5 4.2 12.9a5 5 0 0 1 7-7.1l.8.8.8-.8a5 5 0 0 1 7 7.1z" />
+            </svg>
+          </button>
+        </li>
+      </template>
+
+      <dialog class="modal" id="tea-modal" aria-labelledby="modal-title">
+        <div class="modal__body">
+          <button class="modal__close" type="button" aria-label="Закрыть">×</button>
+          <span class="cup" aria-hidden="true"></span>
+          <div class="details">
+            <h2 id="modal-title"></h2>
+            <p id="modal-description"></p>
+            <dl class="specs">
+              <dt>Тип</dt>
+              <dd id="modal-type"></dd>
+              <dt>Откуда</dt>
+              <dd id="modal-origin"></dd>
+              <dt>Вода</dt>
+              <dd id="modal-temp"></dd>
+              <dt>Чай</dt>
+              <dd id="modal-grams"></dd>
+              <dt>Проливы</dt>
+              <dd id="modal-steeps"></dd>
+              <dt>Вкус</dt>
+              <dd id="modal-notes"></dd>
+            </dl>
+            <div class="details__actions">
+              <a class="button" id="modal-timer" href="timer.html">Заварить с таймером</a>
+              <button class="favorite" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 20.5 4.2 12.9a5 5 0 0 1 7-7.1l.8.8.8-.8a5 5 0 0 1 7 7.1z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <a class="logo" href="../index.html">Пролив</a>
+          <p class="footer__note">
+            Учебный проект по веб-программированию. Клуб вымышленный, данные из форм остаются в вашем браузере.
+          </p>
+        </div>
+        <nav aria-label="Навигация в подвале">
+          <ul class="footer__links">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="timer.html">Таймер</a></li>
+            <li><a href="booking.html">Дегустации</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

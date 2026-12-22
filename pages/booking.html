@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Запись на дегустацию: Пролив</title>
+    <meta name="description" content="Запись на чайную дегустацию: выберите программу, дату и число гостей.">
+    <meta name="theme-color" content="#1d2f8f">
+    <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <script src="../js/data.js" defer></script>
+    <script src="../js/storage.js" defer></script>
+    <script src="../js/ui.js" defer></script>
+    <script src="../js/booking.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="logo" href="../index.html">Пролив</a>
+
+        <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav" id="nav" aria-label="Основная навигация">
+          <ul class="nav__list">
+            <li><a class="nav__link" href="../index.html">Главная</a></li>
+            <li class="dropdown">
+              <button class="nav__link dropdown__toggle" type="button" aria-expanded="false" aria-controls="catalog-menu">
+                Каталог
+              </button>
+              <ul class="dropdown__menu" id="catalog-menu">
+                <li><a href="catalog.html">Весь чай</a></li>
+                <li><a href="catalog.html?type=white">Белый</a></li>
+                <li><a href="catalog.html?type=green">Зелёный</a></li>
+                <li><a href="catalog.html?type=oolong">Улун</a></li>
+                <li><a href="catalog.html?type=red">Красный</a></li>
+                <li><a href="catalog.html?type=puer">Пуэр</a></li>
+              </ul>
+            </li>
+            <li><a class="nav__link" href="timer.html">Таймер</a></li>
+            <li><a class="nav__link" href="booking.html" aria-current="page">Дегустации</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <header class="page-header">
+          <h1>Запись на дегустацию</h1>
+          <p>Клуб открыт каждый день, кроме понедельника. За столом помещается до шести гостей.</p>
+        </header>
+
+        <div class="booking">
+          <form class="booking__form" id="booking-form" novalidate>
+            <fieldset class="booking__group booking__group--columns">
+              <legend>Когда и что пробуем</legend>
+              <div class="field field--wide">
+                <label class="field__label" for="program">Программа</label>
+                <select class="input" id="program" name="program"></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="date">Дата</label>
+                <input class="input" id="date" name="date" type="date" required aria-describedby="date-error">
+                <p class="field__error" id="date-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="guests">Гостей</label>
+                <input class="input" id="guests" name="guests" type="number" min="1" max="6" step="1" value="2" inputmode="numeric" required aria-describedby="guests-error">
+                <p class="field__error" id="guests-error" role="alert"></p>
+              </div>
+              <fieldset class="field field--wide">
+                <legend class="field__label visually-hidden">Время</legend>
+                <span class="field__label" aria-hidden="true">Время</span>
+                <div class="chips">
+                  <label class="chip">
+                    <input type="radio" name="time" value="12:00" checked>
+                    <span>12:00</span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="time" value="16:00">
+                    <span>16:00</span>
+                  </label>
+                  <label class="chip">
+                    <input type="radio" name="time" value="19:00">
+                    <span>19:00</span>
+                  </label>
+                </div>
+              </fieldset>
+            </fieldset>
+
+            <fieldset class="booking__group booking__group--columns">
+              <legend>Как с вами связаться</legend>
+              <div class="field field--wide">
+                <label class="field__label" for="name">Имя</label>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="50" required aria-describedby="name-error">
+                <p class="field__error" id="name-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="email">Почта</label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" maxlength="100" required aria-describedby="email-error">
+                <p class="field__error" id="email-error" role="alert"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="phone">Телефон</label>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required aria-describedby="phone-hint phone-error">
+                <p class="field__hint" id="phone-hint">С кодом страны</p>
+                <p class="field__error" id="phone-error" role="alert"></p>
+              </div>
+              <div class="field field--wide">
+                <label class="field__label" for="comment">Комментарий, если нужен</label>
+                <textarea class="input" id="comment" name="comment" maxlength="300" aria-describedby="comment-counter"></textarea>
+                <p class="field__hint" id="comment-counter"></p>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="checkbox">
+                <input type="checkbox" name="consent" required aria-describedby="consent-error">
+                <span>Даю согласие на обработку данных для записи</span>
+              </label>
+              <p class="field__error" id="consent-error" role="alert"></p>
+            </div>
+
+            <p><button class="button" type="submit">Записаться</button></p>
+          </form>
+
+          <aside class="booking__aside">
+            <section class="ticket" aria-labelledby="summary-title">
+              <h2 id="summary-title">Ваш стол</h2>
+              <dl class="specs">
+                <dt>Программа</dt>
+                <dd id="summary-program"></dd>
+                <dt>Дата</dt>
+                <dd id="summary-date"></dd>
+                <dt>Время</dt>
+                <dd id="summary-time"></dd>
+                <dt>Гости</dt>
+                <dd id="summary-guests"></dd>
+              </dl>
+            </section>
+
+            <section aria-labelledby="bookings-title">
+              <h2 id="bookings-title">Мои записи</h2>
+              <p class="notes" id="bookings-empty">Здесь появятся ваши записи. Их можно будет отменить.</p>
+              <ul class="records" id="bookings-list"></ul>
+            </section>
+          </aside>
+        </div>
+      </div>
+
+      <section class="section section--tinted faq" aria-labelledby="faq-title">
+        <div class="container">
+          <header class="section__header">
+            <h2 id="faq-title">Перед визитом</h2>
+          </header>
+          <details>
+            <summary>Нужно ли разбираться в чае?</summary>
+            <p>Нет. Для первого раза возьмите «Первое знакомство»: мастер расскажет, чем отличаются типы чая.</p>
+          </details>
+          <details>
+            <summary>Стоит ли поесть заранее?</summary>
+            <p>Да, но без острого и чеснока. Крепкий чай на пустой желудок переносится тяжело.</p>
+          </details>
+          <details>
+            <summary>Можно ли прийти с духами?</summary>
+            <p>Лучше без них. Запах мешает почувствовать чай и вам, и соседям по столу.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div>
+          <a class="logo" href="../index.html">Пролив</a>
+          <p class="footer__note">
+            Учебный проект по веб-программированию. Клуб вымышленный, данные из форм остаются в вашем браузере.
+          </p>
+        </div>
+        <nav aria-label="Навигация в подвале">
+          <ul class="footer__links">
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="timer.html">Таймер</a></li>
+            <li><a href="booking.html">Дегустации</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
