@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Матчи – Дворовая лига</title>
+  <meta name="description" content="Расписание и результаты матчей по турам">
+  <link rel="icon" href="../img/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/adaptive.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="../index.html">Дворовая лига</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="menu" id="menu">
+        <ul>
+          <li><a href="../index.html">Главная</a></li>
+          <li><a href="matches.html" class="current" aria-current="page">Матчи</a></li>
+          <li class="dropdown">
+            <button class="dropdown-button" type="button" aria-expanded="false">Команды</button>
+            <ul class="dropdown-list">
+              <li><a href="teams.html?team=vokzal">Вокзал</a></li>
+              <li><a href="teams.html?team=severny">Северный</a></li>
+              <li><a href="teams.html?team=himik">Химик</a></li>
+              <li><a href="teams.html?team=shkola">Третья школа</a></li>
+              <li><a href="teams.html?team=naber">Набережная</a></li>
+              <li><a href="teams.html?team=garazhi">Гаражи</a></li>
+            </ul>
+          </li>
+          <li><a href="registration.html">Заявка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Матчи</h1>
+    <p>Играем по субботам в зале третьей школы, два тайма по 20 минут. Нажмите на матч, чтобы посмотреть голы.</p>
+
+    <form class="filter" id="filter">
+      <div>
+        <label for="round">Тур</label>
+        <select id="round" name="round">
+          <option value="">Все туры</option>
+        </select>
+      </div>
+      <div>
+        <label for="team">Команда</label>
+        <select id="team" name="team">
+          <option value="">Все команды</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend>Показать</legend>
+        <label><input type="radio" name="status" value="" checked> Все</label>
+        <label><input type="radio" name="status" value="played"> Сыграны</label>
+        <label><input type="radio" name="status" value="future"> Впереди</label>
+      </fieldset>
+      <button class="button light" type="reset">Сбросить</button>
+    </form>
+
+    <div id="match-list"></div>
+
+    <dialog class="modal" id="match-modal" aria-labelledby="modal-title">
+      <div id="modal-content"></div>
+      <button class="button" type="button" id="modal-close">Закрыть</button>
+    </dialog>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Мини-футбол 5 на 5, зимний сезон 2026/27</p>
+      <p>Учебный проект, команды и игроки вымышлены</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/matches.js"></script>
+</body>
+</html>

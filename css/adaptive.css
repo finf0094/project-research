@@ -1,0 +1,160 @@
+/* Планшет */
+@media (max-width: 900px) {
+  .top,
+  .registration {
+    grid-template-columns: 1fr;
+  }
+
+  .team-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .matches button {
+    grid-template-columns: 1fr 70px 1fr;
+  }
+
+  .matches time {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+}
+
+/* Телефон */
+@media (max-width: 700px) {
+  main.container {
+    padding-top: 20px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  .header .container {
+    flex-wrap: wrap;
+  }
+
+  .menu-button {
+    display: block;
+    padding: 8px 14px;
+    border: 1px solid #fff;
+    border-radius: 3px;
+    background: none;
+    color: #fff;
+  }
+
+  .menu {
+    display: none;
+    width: 100%;
+    padding-bottom: 12px;
+  }
+
+  .menu.open {
+    display: block;
+  }
+
+  .menu > ul {
+    display: block;
+  }
+
+  .menu > ul > li > a,
+  .dropdown-button {
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+  }
+
+  .menu .current {
+    box-shadow: inset 4px 0 var(--yellow);
+  }
+
+  .menu .dropdown-list {
+    position: static;
+  }
+
+  .versus {
+    font-size: 22px;
+  }
+
+  .versus .emblem {
+    width: 64px;
+  }
+
+  .next::before {
+    width: 130px;
+    height: 130px;
+  }
+
+  .countdown {
+    grid-template-columns: repeat(4, 64px);
+  }
+
+  .slide {
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .slide .emblem {
+    width: 48px;
+  }
+
+  .wide-only {
+    display: none;
+  }
+
+  th,
+  td {
+    padding: 10px 6px;
+  }
+
+  .filter > div,
+  .filter select {
+    width: 100%;
+  }
+
+  .matches button {
+    padding: 12px 0;
+  }
+
+  .matches .emblem {
+    margin: 0 4px;
+  }
+
+  .modal {
+    padding: 20px 16px;
+  }
+
+  .squad,
+  .form-row,
+  .players-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .team-info {
+    gap: 16px;
+  }
+
+  .team-info .emblem {
+    width: 64px;
+  }
+
+  .colors {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .colors .field:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .footer .container {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

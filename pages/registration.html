@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка команды – Дворовая лига</title>
+  <meta name="description" content="Заявка на весенний сезон лиги">
+  <link rel="icon" href="../img/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/adaptive.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="../index.html">Дворовая лига</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="menu" id="menu">
+        <ul>
+          <li><a href="../index.html">Главная</a></li>
+          <li><a href="matches.html">Матчи</a></li>
+          <li class="dropdown">
+            <button class="dropdown-button" type="button" aria-expanded="false">Команды</button>
+            <ul class="dropdown-list">
+              <li><a href="teams.html?team=vokzal">Вокзал</a></li>
+              <li><a href="teams.html?team=severny">Северный</a></li>
+              <li><a href="teams.html?team=himik">Химик</a></li>
+              <li><a href="teams.html?team=shkola">Третья школа</a></li>
+              <li><a href="teams.html?team=naber">Набережная</a></li>
+              <li><a href="teams.html?team=garazhi">Гаражи</a></li>
+            </ul>
+          </li>
+          <li><a href="registration.html" class="current" aria-current="page">Заявка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Заявка на весенний сезон</h1>
+    <p>Старт в марте, свободны два места. Заполните всё, кроме комментария.</p>
+
+    <div class="registration">
+      <form id="registration-form" novalidate>
+        <fieldset class="form-part">
+          <legend>Команда</legend>
+          <div class="field">
+            <label for="teamName">Название</label>
+            <input type="text" id="teamName" name="teamName" minlength="3" maxlength="25" required aria-describedby="teamName-error">
+            <p class="error" id="teamName-error"></p>
+          </div>
+          <div class="colors">
+            <div class="field">
+              <label for="color">Цвет 1</label>
+              <input type="color" id="color" name="color" value="#7b1fa2">
+            </div>
+            <div class="field">
+              <label for="color2">Цвет 2</label>
+              <input type="color" id="color2" name="color2" value="#ffffff">
+            </div>
+            <div class="field">
+              <label for="pattern">Рисунок</label>
+              <select id="pattern" name="pattern">
+                <option value="stripes">Полосы</option>
+                <option value="half">Пополам</option>
+                <option value="sash">Лента</option>
+                <option value="none">Без рисунка</option>
+              </select>
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>Как давно играете</legend>
+            <div class="radio-row">
+              <label><input type="radio" name="level" value="new" checked> Только собрались</label>
+              <label><input type="radio" name="level" value="year"> Около года</label>
+              <label><input type="radio" name="level" value="old"> Давно</label>
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <fieldset class="form-part">
+          <legend>Капитан</legend>
+          <div class="field">
+            <label for="captain">Имя и фамилия</label>
+            <input type="text" id="captain" name="captain" maxlength="50" autocomplete="name" required aria-describedby="captain-error">
+            <p class="error" id="captain-error"></p>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel" required aria-describedby="phone-error">
+              <p class="error" id="phone-error"></p>
+            </div>
+            <div class="field">
+              <label for="email">Почта</label>
+              <input type="email" id="email" name="email" maxlength="80" autocomplete="email" required aria-describedby="email-error">
+              <p class="error" id="email-error"></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-part">
+          <legend>Игроки</legend>
+          <p>От 5 до 10 человек вместе с капитаном.</p>
+          <div class="players-fields" id="players-fields"></div>
+          <button class="text-button" type="button" id="add-player">Добавить игрока</button>
+          <p class="error" id="players-error"></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" maxlength="300"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="checkbox">
+            <input type="checkbox" name="rules" required aria-describedby="rules-error">
+            Команда прочитала правила и согласна с ними
+          </label>
+          <p class="error" id="rules-error"></p>
+        </div>
+
+        <button class="button" type="submit">Отправить заявку</button>
+        <p class="form-message" id="form-message" role="status"></p>
+      </form>
+
+      <aside>
+        <div class="preview">
+          <div id="preview"></div>
+          <p id="preview-name"></p>
+        </div>
+
+        <section class="rules">
+          <h2>Правила</h2>
+          <ol>
+            <li>Играем 5 на 5, замены без ограничений.</li>
+            <li>Обувь только с плоской подошвой, шипы портят пол.</li>
+            <li>Опоздали на 10 минут: техническое поражение 0:3.</li>
+            <li>Две жёлтые карточки: пропуск следующего матча.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2>Ваши заявки</h2>
+          <p id="no-applications">Пока нет ни одной.</p>
+          <ul class="applications" id="applications"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Мини-футбол 5 на 5, зимний сезон 2026/27</p>
+      <p>Учебный проект, команды и игроки вымышлены</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/registration.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Команды – Дворовая лига</title>
+  <meta name="description" content="Составы и статистика команд лиги">
+  <link rel="icon" href="../img/favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/adaptive.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="../index.html">Дворовая лига</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="menu" id="menu">
+        <ul>
+          <li><a href="../index.html">Главная</a></li>
+          <li><a href="matches.html">Матчи</a></li>
+          <li class="dropdown">
+            <button class="dropdown-button current" type="button" aria-expanded="false">Команды</button>
+            <ul class="dropdown-list">
+              <li><a href="teams.html?team=vokzal">Вокзал</a></li>
+              <li><a href="teams.html?team=severny">Северный</a></li>
+              <li><a href="teams.html?team=himik">Химик</a></li>
+              <li><a href="teams.html?team=shkola">Третья школа</a></li>
+              <li><a href="teams.html?team=naber">Набережная</a></li>
+              <li><a href="teams.html?team=garazhi">Гаражи</a></li>
+            </ul>
+          </li>
+          <li><a href="registration.html">Заявка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Команды</h1>
+    <ul class="team-list" id="team-list"></ul>
+
+    <article>
+      <header class="team-info">
+        <div id="team-emblem"></div>
+        <div>
+          <h2 id="team-name"></h2>
+          <p id="team-about"></p>
+          <dl class="team-numbers">
+            <div><dt>Место</dt><dd id="team-place"></dd></div>
+            <div><dt>Очки</dt><dd id="team-points"></dd></div>
+            <div><dt>Мячи</dt><dd id="team-goals"></dd></div>
+            <div><dt>В лиге с</dt><dd id="team-year"></dd></div>
+          </dl>
+          <div class="team-buttons">
+            <button class="button light" type="button" id="favorite" aria-pressed="false">Болеть за эту команду</button>
+            <a id="team-matches" href="matches.html">Матчи команды</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="squad">
+        <section>
+          <h3>Стартовая пятёрка</h3>
+          <ul class="pitch" id="pitch"></ul>
+        </section>
+        <section>
+          <h3>Состав</h3>
+          <table id="players">
+            <thead>
+              <tr>
+                <th scope="col">№</th>
+                <th scope="col" class="left">Игрок</th>
+                <th scope="col">Позиция</th>
+                <th scope="col">Голы</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Мини-футбол 5 на 5, зимний сезон 2026/27</p>
+      <p>Учебный проект, команды и игроки вымышлены</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/common.js"></script>
+  <script src="../js/teams.js"></script>
+</body>
+</html>

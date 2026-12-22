@@ -1,241 +1,125 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Пролив: чайный клуб</title>
-    <meta name="description" content="Чайный клуб: каталог из 12 чаёв, таймер проливов и запись на дегустации.">
-    <meta name="theme-color" content="#1d2f8f">
-    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/pages.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <script src="js/data.js" defer></script>
-    <script src="js/storage.js" defer></script>
-    <script src="js/ui.js" defer></script>
-    <script src="js/home.js" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main">Перейти к содержимому</a>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дворовая лига по мини-футболу</title>
+  <meta name="description" content="Таблица, результаты и расписание любительской лиги по мини-футболу">
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/adaptive.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="index.html">Дворовая лига</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Меню</button>
+      <nav class="menu" id="menu">
+        <ul>
+          <li><a href="index.html" class="current" aria-current="page">Главная</a></li>
+          <li><a href="pages/matches.html">Матчи</a></li>
+          <li class="dropdown">
+            <button class="dropdown-button" type="button" aria-expanded="false">Команды</button>
+            <ul class="dropdown-list">
+              <li><a href="pages/teams.html?team=vokzal">Вокзал</a></li>
+              <li><a href="pages/teams.html?team=severny">Северный</a></li>
+              <li><a href="pages/teams.html?team=himik">Химик</a></li>
+              <li><a href="pages/teams.html?team=shkola">Третья школа</a></li>
+              <li><a href="pages/teams.html?team=naber">Набережная</a></li>
+              <li><a href="pages/teams.html?team=garazhi">Гаражи</a></li>
+            </ul>
+          </li>
+          <li><a href="pages/registration.html">Заявка</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-    <header class="header">
-      <div class="container header__inner">
-        <a class="logo" href="index.html">Пролив</a>
+  <main class="container">
+    <div class="top">
+      <section class="next">
+        <h1>Ближайший матч</h1>
+        <div id="next-match"></div>
+        <div class="countdown" id="countdown">
+          <div><b id="days">0</b><span>дни</span></div>
+          <div><b id="hours">0</b><span>часы</span></div>
+          <div><b id="minutes">0</b><span>минуты</span></div>
+          <div><b id="seconds">0</b><span>секунды</span></div>
+        </div>
+      </section>
 
-        <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
+      <section class="results">
+        <h2>Результаты <span id="last-round"></span></h2>
+        <ul id="last-results"></ul>
+        <a id="last-link" href="pages/matches.html">Кто забивал</a>
+      </section>
+    </div>
 
-        <nav class="nav" id="nav" aria-label="Основная навигация">
-          <ul class="nav__list">
-            <li><a class="nav__link" href="index.html" aria-current="page">Главная</a></li>
-            <li class="dropdown">
-              <button class="nav__link dropdown__toggle" type="button" aria-expanded="false" aria-controls="catalog-menu">
-                Каталог
-              </button>
-              <ul class="dropdown__menu" id="catalog-menu">
-                <li><a href="pages/catalog.html">Весь чай</a></li>
-                <li><a href="pages/catalog.html?type=white">Белый</a></li>
-                <li><a href="pages/catalog.html?type=green">Зелёный</a></li>
-                <li><a href="pages/catalog.html?type=oolong">Улун</a></li>
-                <li><a href="pages/catalog.html?type=red">Красный</a></li>
-                <li><a href="pages/catalog.html?type=puer">Пуэр</a></li>
-              </ul>
-            </li>
-            <li><a class="nav__link" href="pages/timer.html">Таймер</a></li>
-            <li><a class="nav__link" href="pages/booking.html">Дегустации</a></li>
-          </ul>
-        </nav>
+    <section class="news">
+      <div class="news-top">
+        <h2>Новости</h2>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Предыдущая новость">←</button>
+          <button type="button" id="next" aria-label="Следующая новость">→</button>
+        </div>
       </div>
-    </header>
-
-    <main id="main">
-      <section class="hero">
-        <div class="container hero__inner">
-          <div class="hero__intro">
-            <h1>Вкус решают секунды</h1>
-            <p class="hero__lead">
-              Один и тот же лист заваривают много раз, и каждая заварка, или пролив, получается другой.
-              Подвигайте ползунок: в чашке красный чай Дянь Хун.
-            </p>
-          </div>
-
-          <div class="hero__visual" aria-hidden="true">
-            <div class="saucer">
-              <span class="cup" id="hero-cup"></span>
-            </div>
-          </div>
-
-          <div class="hero__controls">
-            <div class="steep">
-              <div class="steep__row">
-                <label for="steep-range">Время пролива</label>
-                <output class="steep__value" id="steep-value" for="steep-range">20 с</output>
-              </div>
-              <input class="steep__range" id="steep-range" type="range" min="5" max="90" value="20">
-              <p class="steep__result" id="steep-result" aria-live="polite"></p>
-            </div>
-            <p><a class="button button--gold" href="pages/timer.html?tea=dian-hong">Заварить с таймером</a></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="featured-title">
-        <div class="container">
-          <header class="section__header">
-            <h2 id="featured-title">С чего начать</h2>
-            <p>Четыре чая для тех, кто раньше заваривал только пакетики.</p>
-          </header>
-
-          <div class="slider" role="group" aria-label="Чаи для начинающих">
-            <div class="slider__viewport">
-              <div class="slider__track"></div>
-            </div>
-            <div class="slider__controls">
-              <button class="slider__arrow" id="slider-prev" type="button" aria-label="Предыдущий чай">←</button>
-              <div class="slider__dots"></div>
-              <button class="slider__arrow" id="slider-next" type="button" aria-label="Следующий чай">→</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section--tinted" aria-labelledby="methods-title">
-        <div class="container">
-          <header class="section__header">
-            <h2 id="methods-title">Три способа заварить</h2>
-            <p>Чем меньше посуда, тем больше листа и тем короче время.</p>
-          </header>
-
-          <div class="tabs__list" role="tablist" aria-labelledby="methods-title">
-            <button class="tabs__tab" id="tab-gaiwan" type="button" role="tab" aria-controls="panel-gaiwan" aria-selected="true">
-              Гайвань
-            </button>
-            <button class="tabs__tab" id="tab-teapot" type="button" role="tab" aria-controls="panel-teapot" aria-selected="false" tabindex="-1">
-              Чайник
-            </button>
-            <button class="tabs__tab" id="tab-cold" type="button" role="tab" aria-controls="panel-cold" aria-selected="false" tabindex="-1">
-              Холодная вода
-            </button>
-          </div>
-
-          <div class="tabs__panel" id="panel-gaiwan" role="tabpanel" aria-labelledby="tab-gaiwan">
-            <dl class="specs">
-              <dt>Посуда</dt>
-              <dd>чашка с крышкой, 100 мл</dd>
-              <dt>Чай</dt>
-              <dd>5–7 г</dd>
-              <dt>Время</dt>
-              <dd>10–60 секунд</dd>
-              <dt>Проливов</dt>
-              <dd>5–9</dd>
-            </dl>
-            <ol class="steps">
-              <li>Прогрейте гайвань кипятком и слейте воду.</li>
-              <li>Засыпьте чай, вдохните запах сухого листа.</li>
-              <li>Залейте водой, накройте крышкой, засеките время.</li>
-              <li>Слейте настой полностью и повторите, понемногу увеличивая время.</li>
-            </ol>
-          </div>
-
-          <div class="tabs__panel" id="panel-teapot" role="tabpanel" aria-labelledby="tab-teapot" hidden>
-            <dl class="specs">
-              <dt>Посуда</dt>
-              <dd>чайник, 500 мл</dd>
-              <dt>Чай</dt>
-              <dd>5 г</dd>
-              <dt>Время</dt>
-              <dd>3–4 минуты</dd>
-              <dt>Завариваний</dt>
-              <dd>1–2</dd>
-            </dl>
-            <ol class="steps">
-              <li>Ополосните чайник кипятком.</li>
-              <li>Засыпьте чай и залейте водой нужной температуры.</li>
-              <li>Через 3–4 минуты разлейте весь чай по чашкам, чтобы он не стоял на листе.</li>
-            </ol>
-          </div>
-
-          <div class="tabs__panel" id="panel-cold" role="tabpanel" aria-labelledby="tab-cold" hidden>
-            <dl class="specs">
-              <dt>Посуда</dt>
-              <dd>бутылка или кувшин, 1 л</dd>
-              <dt>Чай</dt>
-              <dd>8–10 г</dd>
-              <dt>Время</dt>
-              <dd>6–8 часов</dd>
-              <dt>Завариваний</dt>
-              <dd>1</dd>
-            </dl>
-            <ol class="steps">
-              <li>Засыпьте чай в бутылку и залейте холодной питьевой водой.</li>
-              <li>Уберите в холодильник на ночь.</li>
-              <li>Утром процедите и выпейте в тот же день. Лучше всего так работают белый чай и светлые улуны.</li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" aria-labelledby="programs-title">
-        <div class="container">
-          <header class="section__header">
-            <h2 id="programs-title">Дегустации</h2>
-            <p>За столом до шести гостей. Мастер заваривает, вы пробуете и сравниваете.</p>
-          </header>
-
-          <div class="programs">
-            <article class="program">
-              <h3>Первое знакомство</h3>
-              <p>По одному чаю каждого типа, от белого до пуэра. Полтора часа, опыт не нужен.</p>
-              <a href="pages/booking.html?program=basics">Записаться<span class="visually-hidden"> на «Первое знакомство»</span></a>
-            </article>
-            <article class="program">
-              <h3>Пять улунов</h3>
-              <p>От светлого цветочного Те Гуань Иня до прогретого Да Хун Пао. Два часа.</p>
-              <a href="pages/booking.html?program=oolongs">Записаться<span class="visually-hidden"> на «Пять улунов»</span></a>
-            </article>
-            <article class="program">
-              <h3>Пуэр разных лет</h3>
-              <p>Молодой шэн, десятилетний шэн и два шу за одним столом. Два с половиной часа.</p>
-              <a href="pages/booking.html?program=puer">Записаться<span class="visually-hidden"> на «Пуэр разных лет»</span></a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <template id="slide-template">
-        <article class="slide">
-          <span class="cup" aria-hidden="true"></span>
-          <div class="slide__content">
-            <h3></h3>
-            <p class="slide__reason"></p>
-            <p class="notes"></p>
-            <a class="button button--outline">Открыть в таймере</a>
-          </div>
-        </article>
-      </template>
-    </main>
-
-    <footer class="footer">
-      <div class="container footer__inner">
-        <div>
-          <a class="logo" href="index.html">Пролив</a>
-          <p class="footer__note">
-            Учебный проект по веб-программированию. Клуб вымышленный, данные из форм остаются в вашем браузере.
-          </p>
-        </div>
-        <nav aria-label="Навигация в подвале">
-          <ul class="footer__links">
-            <li><a href="pages/catalog.html">Каталог</a></li>
-            <li><a href="pages/timer.html">Таймер</a></li>
-            <li><a href="pages/booking.html">Дегустации</a></li>
-          </ul>
-        </nav>
+      <div class="slider">
+        <div class="slides"></div>
       </div>
-    </footer>
-  </body>
+      <div class="dots"></div>
+    </section>
+
+    <section>
+      <h2>Зимний сезон</h2>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-tab="standings" aria-selected="true">Таблица</button>
+        <button type="button" role="tab" data-tab="scorers" aria-selected="false">Бомбардиры</button>
+      </div>
+
+      <div id="standings" role="tabpanel">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              <th scope="col" class="left">Команда</th>
+              <th scope="col"><abbr title="Игры">И</abbr></th>
+              <th scope="col"><abbr title="Победы">В</abbr></th>
+              <th scope="col"><abbr title="Ничьи">Н</abbr></th>
+              <th scope="col"><abbr title="Поражения">П</abbr></th>
+              <th scope="col" class="wide-only">Мячи</th>
+              <th scope="col">Очки</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="note">При равенстве очков выше команда с лучшей разницей мячей.</p>
+      </div>
+
+      <div id="scorers" role="tabpanel" hidden>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">№</th>
+              <th scope="col" class="left">Игрок</th>
+              <th scope="col">Команда</th>
+              <th scope="col">Голы</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Мини-футбол 5 на 5, зимний сезон 2026/27</p>
+      <p>Учебный проект, команды и игроки вымышлены</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
 </html>
